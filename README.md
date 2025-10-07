@@ -51,7 +51,7 @@ optimised functions built into the `grainchanger` package.
 
     # Install release version from CRAN
     install.packages("grainchanger")
-    
+
     # Install development version from GitHub
     devtools::install_github("ropensci/grainchanger")
 
@@ -105,7 +105,7 @@ grid. The resulting output is a raster of the coarser resolution.
 library(raster)
 
 # continuous landscape
-show_landscape(cont_ls)
+plot(cont_ls)
 
 # load the coarse resolution raster
 g_raster <- raster(system.file("raster/g_raster.tif", package = "grainchanger"))
@@ -115,7 +115,7 @@ dda <- nomove_agg(coarse_dat = g_raster,
                        fine_dat = cont_ls, 
                        agg_fun = var_range)
 
-show_landscape(dda)
+plot(dda)
 ```
 
 <img src="man/figures/README-dda_example-1.png" width="100%" /><img src="man/figures/README-dda_example-2.png" width="100%" />
@@ -129,12 +129,12 @@ welcome suggestions for additional functions. Please [add as an
 issue](https://github.com/ropensci/grainchanger/issues) - doing it this
 way means we can maximise the speed of the function.
 
-| Function.Name | Description                               | Additional.arguments |
-| :------------ | :---------------------------------------- | :------------------- |
-| prop          | Calculate the proportion of a given class | lc\_class (numeric)  |
-| shdi          | Calculate the Shannon diversity           | lc\_class (numeric)  |
-| shei          | Calculate the Shannon evenness            | lc\_class (numeric)  |
-| range         | Calculate the range of values             |                      |
+| Function.Name | Description | Additional.arguments |
+|:---|:---|:---|
+| prop | Calculate the proportion of a given class | lc_class (numeric) |
+| shdi | Calculate the Shannon diversity | lc_class (numeric) |
+| shei | Calculate the Shannon evenness | lc_class (numeric) |
+| range | Calculate the range of values |  |
 
 # Additional utilities
 
@@ -149,7 +149,7 @@ simulated rasters (such as those from
 ``` r
 torus <- create_torus(cat_ls, 5)
 
-show_landscape(torus, discrete = TRUE)
+plot(torus, discrete = TRUE)
 ```
 
 <img src="man/figures/README-torus-1.png" width="100%" />
@@ -163,14 +163,14 @@ repository](https://github.com/ropensci/grainchanger).
 
 # Meta
 
-  - Please [report any issues or
-    bugs](https://github.com/ropensci/grainchanger/issues/new/).
-  - License: GPL3
-  - Get citation information for `grainchanger` in R doing
-    `citation(package = 'grainchanger')`
-  - Please note that the `grainchanger` project is released with a
-    [Contributor Code of
-    Conduct](https://github.com/ropensci/grainchanger/blob/master/CODE_OF_CONDUCT.md).
-    By contributing to this project, you agree to abide by its terms.
+- Please [report any issues or
+  bugs](https://github.com/ropensci/grainchanger/issues/new/).
+- License: GPL3
+- Get citation information for `grainchanger` in R doing
+  `citation(package = 'grainchanger')`
+- Please note that the `grainchanger` project is released with a
+  [Contributor Code of
+  Conduct](https://github.com/ropensci/grainchanger/blob/master/CODE_OF_CONDUCT.md).
+  By contributing to this project, you agree to abide by its terms.
 
-[![ropensci\_footer](https://ropensci.org/public_images/ropensci_footer.png)](https://ropensci.org)
+[![ropensci_footer](https://ropensci.org/public_images/ropensci_footer.png)](https://ropensci.org)

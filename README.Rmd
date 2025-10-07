@@ -1,5 +1,7 @@
 ---
 output: github_document
+editor_options: 
+  chunk_output_type: console
 ---
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
@@ -86,7 +88,7 @@ The below example shows the direct data aggregation in action. It aggregates a c
 library(raster)
 
 # continuous landscape
-show_landscape(cont_ls)
+plot(cont_ls)
 
 # load the coarse resolution raster
 g_raster <- raster(system.file("raster/g_raster.tif", package = "grainchanger"))
@@ -96,7 +98,7 @@ dda <- nomove_agg(coarse_dat = g_raster,
                        fine_dat = cont_ls, 
                        agg_fun = var_range)
 
-show_landscape(dda)
+plot(dda)
 ```
 
 # Functions
@@ -128,7 +130,7 @@ The `create_torus` function takes as input a raster and pads it by a specified r
 ```{r torus}
 torus <- create_torus(cat_ls, 5)
 
-show_landscape(torus, discrete = TRUE)
+plot(torus, discrete = TRUE)
 ```
 
 # Contributing

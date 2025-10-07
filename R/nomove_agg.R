@@ -10,8 +10,8 @@
 #' @param agg_fun function The function to apply. The function fun should take
 #'   multiple numbers, and return a single number. For example mean, modal, min
 #'   or max. It should also accept a na.rm argument (or ignore it, e.g. as one
-#'   of the 'dots' arguments. For example, length will fail, but function(x,
-#'   ...){na.omit(length(x))} works. See Details
+#'   of the 'dots' arguments. For example, length will fail, but \code{function(x,
+#'   ...){na.omit(length(x))}} works. See Details
 #' @param is_grid logical. Use \code{TRUE} (default) if \code{g} contains only
 #'   rectangular cells (i.e. a grid). If \code{g} is any other polygon file,
 #'   this should be set to false
