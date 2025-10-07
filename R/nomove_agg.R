@@ -97,7 +97,7 @@ nomove_agg <- function(coarse_dat,
                                                           grid_cell_sf), 
                                                  silent = TRUE)
                                  
-                                 if(class(dat_cell) == "try-error") return(NaN)
+                                 if(inherits(dat_cell, "try-error")) return(NaN)
                                  # mask if not rectangular grid
                                  if(!is_grid) {
                                    dat_cell <- raster::mask(dat_cell, 
