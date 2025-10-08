@@ -32,7 +32,6 @@ A torus is an infinite surface where the top joins the bottom, and
   vice versa)
 }
 \examples{
-data(cat_ls)
 d <- create_torus(dat = cat_ls, dpad = 5)
 }
 \keyword{raster}

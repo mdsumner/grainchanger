@@ -72,9 +72,7 @@ for each cell in a larger resolution grid.
 \examples{
 \dontrun{
 # load required data
-data(g_sf)
-data(cont_ls)
-data(cat_ls)
+data(g_sf
 
 # aggregate using mean
 d <- winmove_agg(g_sf, cont_ls, 5, "rectangle", mean)

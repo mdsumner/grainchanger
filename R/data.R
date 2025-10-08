@@ -3,12 +3,14 @@
 #' An example map to show functionality on continuous surfaces.
 #'
 #' @details Generated with \code{nlm_mpd()} from \code{NLMR}.
-#'
 #' @format A raster layer object.
 #' @source Sciaini M, Fritsch M, Scherer C, Simpkins CE. NLMR and landscapetools: An integrated environment
 #'     for simulating and modifying neutral landscape models in R. Methods in Ecology and Evolution. 2018;
 #'     00:1-9. https://doi.org/10.1111/2041-210X.13076
-"cont_ls"
+#' @name cont_ls
+#' @usage cont_ls
+#' @export
+NULL
 
 #' Example categorical raster (fine_dat)
 #'
@@ -22,7 +24,10 @@
 #'     00:1-9. https://doi.org/10.1111/2041-210X.13076
 #' @source Marco Sciaini and Matthias Fritsch (2018). landscapetools: Landscape Utility Toolbox. R package version 0.4.0.
 #'     https://CRAN.R-project.org/package=landscapetools
-"cat_ls"
+#' @name cat_ls
+#' @usage cat_ls
+#' @export
+NULL
 
 #' Example grid (coarse_dat)
 #'

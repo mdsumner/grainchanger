@@ -45,9 +45,7 @@
 #' @examples
 #' \dontrun{
 #' # load required data
-#' data(g_sf)
-#' data(cont_ls)
-#' data(cat_ls)
+#' data(g_sf
 #'
 #' # aggregate using mean
 #' d <- winmove_agg(g_sf, cont_ls, 5, "rectangle", mean)
@@ -57,7 +55,6 @@
 #' }
 #' 
 #' @export
-
 winmove_agg <- function(coarse_dat, 
                         fine_dat, 
                         d, 
@@ -69,14 +66,14 @@ winmove_agg <- function(coarse_dat,
                         ...) {
   
   checkmate::assert(
-    checkmate::check_class(coarse_dat, "RasterLayer"),
+    checkmate::check_class(coarse_dat, "SpatRaster"),
     checkmate::check_class(coarse_dat, "SpatialPolygonsDataFrame"),
     checkmate::check_class(coarse_dat, "SpatialPolygons"),
     checkmate::check_class(coarse_dat, "sf"),
     checkmate::check_class(coarse_dat, "sfc")
   )
   
-  checkmate::assert_class(fine_dat, "RasterLayer")
+  checkmate::assert_class(fine_dat, "SpatRaster")
   checkmate::assert_numeric(d)
   
   
@@ -87,10 +84,10 @@ winmove_agg <- function(coarse_dat,
   
   # convert raster to grid
   output_raster <- FALSE
-  if ("RasterLayer" %in% class(coarse_dat)) {
+  if (inherits(coarse_dat, "SpatRaster")) {
     output_raster <- TRUE
     ras <- coarse_dat
-    raster::values(ras) <- 1
+    terra::values(ras) <- 1
     coarse_dat <- methods::as(ras, "SpatialPolygonsDataFrame")
   } 
   
@@ -134,14 +131,14 @@ winmove_agg <- function(coarse_dat,
                                )
                              )
                              
-                             dat_cell <- raster::crop(fine_dat, 
+                             dat_cell <- terra::crop(fine_dat, 
                                                       grid_buffer)
-                             dat_cell <- raster::extend(dat_cell, 
+                             dat_cell <- terra::extend(dat_cell, 
                                                         grid_buffer)
                              
                              # mask if coarse_dat not rectangular
                              if(!is_grid) {
-                               dat_cell <- raster::mask(dat_cell, 
+                               dat_cell <- terra::mask(dat_cell, 
                                                         grid_buffer)
                              }
                              win_cell <- winmove(dat_cell, 
@@ -149,13 +146,13 @@ winmove_agg <- function(coarse_dat,
                                                  type, 
                                                  win_fun, 
                                                  ...)
-                             agg_fun(raster::values(win_cell),
+                             agg_fun(terra::values(win_cell),
                                      na.rm = TRUE)
                            }, fine_dat, d, type, win_fun, agg_fun, ...)
   
   
   if(output_raster) {
-    raster::values(ras) <- matrix(out, 
+    terra::values(ras) <- matrix(out, 
                                   nrow = dim(ras)[1], 
                                   ncol = dim(ras)[2], 
                                   byrow = TRUE)

@@ -37,10 +37,6 @@ Smooth a raster surface using a moving window with a given function, radius and 
   \code{var_range} - Range (max - min) }
 }
 \examples{
-# load required data
-data(cat_ls)
-data(cont_ls)
-
 # calculate the moving window mean
 d <- winmove(cont_ls, 5, "rectangle", mean)
 

@@ -23,21 +23,20 @@
 #'   vice versa)
 #'   
 #' @examples
-#' data(cat_ls)
 #' d <- create_torus(dat = cat_ls, dpad = 5)
 #' @export
 
 create_torus <- function(dat, dpad) {
   
   # This function takes as input a raster and an integer distance value.
-  checkmate::assert_class(dat, "RasterLayer")
+  checkmate::assert_class(dat, "SpatRaster")
   checkmate::assert_numeric(dpad)
 
-  resolution <- raster::res(dat)[1]
+  resolution <- terra::res(dat)[1]
   dpad <- ceiling(dpad / resolution)
 
   #   1. Convert raster to matrix
-  dat_m <- raster::as.matrix(dat)
+  dat_m <- terra::as.matrix(dat, wide = TRUE)
   nrows <- nrow(dat_m)
   ncols <- ncol(dat_m)
 
@@ -85,11 +84,11 @@ create_torus <- function(dat, dpad) {
     dat_m
 
   #   4. convert to raster
-  dat_pad <- raster::raster(dat_pad_m)
+  dat_pad <- terra::rast(dat_pad_m)
 
   #   5. Fix resolution
   # specify resolution ----
-  raster::extent(dat_pad) <- raster::extent(dat) + 2*dpad
+  terra::ext(dat_pad) <- terra::ext(dat) + 2*dpad
 
   return(dat_pad)
 }

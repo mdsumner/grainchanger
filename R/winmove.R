@@ -25,10 +25,6 @@
 #'   \code{var_range} - Range (max - min) }
 #'
 #' @examples
-#' # load required data
-#' data(cat_ls)
-#' data(cont_ls)
-#'
 #' # calculate the moving window mean
 #' d <- winmove(cont_ls, 5, "rectangle", mean)
 #'
@@ -42,7 +38,7 @@ winmove <- function(fine_dat,
                     win_fun, 
                     ...) {
   
-  checkmate::assert_class(fine_dat, "RasterLayer")
+  checkmate::assert_class(fine_dat, "SpatRaster")
   checkmate::assert_numeric(d)
   
   # for grainchanger in-built functions
@@ -52,9 +48,9 @@ winmove <- function(fine_dat,
     out <- win_fun(fine_dat, d, type, ...)
   } else {
     # this catches all others (i.e. base R in-built or user-defined functions)
-    w <- raster::focalWeight(fine_dat, d, type = type)
+    w <- terra::focalMat(fine_dat, d, type = type)
     w <- ifelse(w > 0, 1, NA)
-    out <- raster::focal(fine_dat, w, function(x) {
+    out <- terra::focal(fine_dat, w, function(x) {
       win_fun(x, na.rm = TRUE, ...)
     })
   }
@@ -66,17 +62,15 @@ winmove <- function(fine_dat,
 #'   will need to be set to this class in order to be used with the inbuilt \code{winmove}
 #'   functions (e.g. \code{mean}, \code{prop}, \code{var_range}, \code{shdi}, \code{shei})
 #'   
-#' @inheritSection raster::`RasterLayer-class` Slots
+#' @inherit terra::`SpatRaster-class` 
 #' 
-#' @importClassesFrom raster RasterLayer
+#' @importClassesFrom terra SpatRaster
 #' 
 #' @export
 #' 
 #' @examples 
-#' # load required data
-#' data(cat_ls)
 #' 
 #' # set \code{cat_ls} to object of class winmove
 #' new("winmove", cat_ls)
 #' 
-setClass("winmove", contains = "RasterLayer")
+setClass("winmove", contains = "SpatRaster")

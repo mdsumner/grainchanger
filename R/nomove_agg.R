@@ -39,8 +39,6 @@
 #' @examples
 #' # load required data
 #' data(g_sf)
-#' data(cont_ls)
-#' data(cat_ls)
 #'
 #' # aggregate using mean
 #' d <- nomove_agg(g_sf, cont_ls, mean)
@@ -57,13 +55,13 @@ nomove_agg <- function(coarse_dat,
                        ...) {
   
   checkmate::assert(
-    checkmate::check_class(coarse_dat, "RasterLayer"),
+    checkmate::check_class(coarse_dat, "SpatRaster"),
     checkmate::check_class(coarse_dat, "SpatialPolygonsDataFrame"),
     checkmate::check_class(coarse_dat, "sf"),
     checkmate::check_class(coarse_dat, "sfc")
   )
 
-  checkmate::assert_class(fine_dat, "RasterLayer")
+  checkmate::assert_class(fine_dat, "SpatRaster")
   checkmate::assert_function(agg_fun)
   
   if(is_grid & !quiet) {
@@ -73,7 +71,7 @@ nomove_agg <- function(coarse_dat,
 
   # convert raster to grid
   raster_output <- FALSE
-  if ("RasterLayer" %in% class(coarse_dat)) {
+  if (inherits(coarse_dat, "SpatRaster")) {
     raster_output <- TRUE
     ras <- coarse_dat
     coarse_dat <- methods::as(coarse_dat, "SpatialPolygonsDataFrame")
@@ -93,19 +91,19 @@ nomove_agg <- function(coarse_dat,
                                  grid_cell_sf <- sf::st_sf(grid_cell)
                                  # in some cases, extents don't overlap - return
                                  # NaN
-                                 dat_cell <- try(raster::crop(fine_dat, 
+                                 dat_cell <- try(terra::crop(fine_dat, 
                                                           grid_cell_sf), 
                                                  silent = TRUE)
                                  
                                  if(inherits(dat_cell, "try-error")) return(NaN)
                                  # mask if not rectangular grid
                                  if(!is_grid) {
-                                   dat_cell <- raster::mask(dat_cell, 
+                                   dat_cell <- terra::mask(dat_cell, 
                                                             grid_cell_sf)   
                                  }
                                  
                                  # calculate value
-                                 dat_cell <- raster::values(dat_cell)
+                                 dat_cell <- terra::values(dat_cell)
                                  dat_cell <- stats::na.omit(dat_cell)
                                  
                                  value <- agg_fun(dat_cell, ...)
@@ -114,7 +112,7 @@ nomove_agg <- function(coarse_dat,
                                fine_dat, agg_fun, ...)
 
   if(raster_output) {
-    raster::values(ras) <- matrix(out, 
+    terra::values(ras) <- matrix(out, 
                                   nrow = dim(ras)[1], 
                                   ncol = dim(ras)[2], 
                                   byrow = TRUE)

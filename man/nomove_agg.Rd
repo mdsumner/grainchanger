@@ -52,8 +52,6 @@ grid.
 \examples{
 # load required data
 data(g_sf)
-data(cont_ls)
-data(cat_ls)
 
 # aggregate using mean
 d <- nomove_agg(g_sf, cont_ls, mean)

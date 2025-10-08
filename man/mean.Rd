@@ -28,10 +28,6 @@ RasterLayer. A smoothed raster with the mean calculated within the specified
 An extension to \code{mean} for objects of class \code{winmove}
 }
 \examples{
-
-# load required data
-data(cont_ls)
-
 # convert data to object of class winmove
 cont_ls <- new("winmove", cont_ls)
 

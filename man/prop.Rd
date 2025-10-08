@@ -48,7 +48,7 @@ cat_ls <- new("winmove", cat_ls)
 d <- prop(cat_ls, d = 5, type = "rectangle", lc_class = 3)
 
 # convert data to object of class numeric
-cat_ls <- raster::values(cat_ls)
+cat_ls <- terra::values(cat_ls)
 d <- prop(cat_ls, lc_class = 2)
 }
 \keyword{focal}

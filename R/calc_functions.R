@@ -15,10 +15,6 @@
 #' @keywords focal spatial mean
 #' 
 #' @examples 
-#' 
-#' # load required data
-#' data(cont_ls)
-#' 
 #' # convert data to object of class winmove
 #' cont_ls <- new("winmove", cont_ls)
 #' 
@@ -30,8 +26,8 @@ mean <- function(x, ...) UseMethod("mean")
 #' @name mean
 #' @export
 mean.winmove <- function(x, d, type, ...) {
-  w <- raster::focalWeight(x, d, type)
-  return(raster::focal(x, w))
+  w <- terra::focalMat(x, d, type)
+  return(terra::focal(x, w))
 }
 
 #' Size of range of values
@@ -55,18 +51,11 @@ mean.winmove <- function(x, d, type, ...) {
 #' 
 #' @examples 
 #' 
-#' # load required data
-#' data(cat_ls)
-#' data(cont_ls)
-#' 
 #' # convert data to object of class winmove
 #' cat_ls <- new("winmove", cat_ls)
 #' 
-#' # aggregate using a rectangular window with dimensions c(2,3)
-#' d <- range(cont_ls, d = c(2,3), type = "rectangle")
-#' 
 #' # convert data to object of class numeric
-#' cont_ls <- raster::values(cont_ls)
+#' cont_ls <- terra::values(cont_ls)
 #' d <- range(cont_ls)
 #' 
 #' @export
@@ -75,8 +64,8 @@ var_range <- function(x, ...) UseMethod("var_range")
 #' @name var_range
 #' @export
 var_range.winmove <- function(x, d, type, na.rm = TRUE, ...) {
-  w <- ifelse(raster::focalWeight(x, d, type) == 0, 0, 1)
-  return(raster::focal(x = x, w = w, fun = function(y) {
+  w <- ifelse(terra::focalMat(x, d, type) == 0, 0, 1)
+  return(terra::focal(x = x, w = w, fun = function(y) {
     if(all(is.na(y))) {
       NA
     } else {
@@ -129,7 +118,7 @@ var_range.numeric <- function(x, na.rm = TRUE, ...) {
 #' d <- prop(cat_ls, d = 5, type = "rectangle", lc_class = 3)
 #' 
 #' # convert data to object of class numeric
-#' cat_ls <- raster::values(cat_ls)
+#' cat_ls <- terra::values(cat_ls)
 #' d <- prop(cat_ls, lc_class = 2)
 #' @export
 prop <- function(x, lc_class, ...) UseMethod("prop")
@@ -137,12 +126,12 @@ prop <- function(x, lc_class, ...) UseMethod("prop")
 #' @name prop
 #' @export
 prop.winmove <- function(x, lc_class, d, type, ...) {
-  if(sum(raster::values(x) == lc_class, na.rm = TRUE) > 0) {
-    return(raster::focal(x == lc_class,
-                         raster::focalWeight(x, d, type)))
+  if(sum(terra::values(x) == lc_class, na.rm = TRUE) > 0) {
+    return(terra::focal(x == lc_class,
+                         terra::focalMat(x, d, type)))
   }
   else {
-    raster::values(x) <- 0
+    terra::values(x) <- 0
     return(x)
   }
 }
@@ -193,7 +182,7 @@ prop.numeric <- function(x, lc_class, ...) {
 #' d <- shdi(cat_ls, d = 5, type = "rectangle", lc_class = 1:4)
 #'
 #' # convert data to object of class numeric
-#' cat_ls <- raster::values(cat_ls)
+#' cat_ls <- terra::values(cat_ls)
 #'
 #' # calculate Shannon evenness
 #' d <- shei(cat_ls, lc_class = 1:4)
@@ -211,7 +200,7 @@ shdi.winmove <- function(x, lc_class, d, type, ...) {
     p <- prop(x = x, lc_class = i, d = d, type = type)
     -1 * p * log(p)
   })
-  return(sum(raster::stack(H), na.rm = TRUE))
+  return(sum(terra::rast(H), na.rm = TRUE))
 }
 
 #' @name shdi

@@ -57,7 +57,7 @@ cat_ls <- new("winmove", cat_ls)
 d <- shdi(cat_ls, d = 5, type = "rectangle", lc_class = 1:4)
 
 # convert data to object of class numeric
-cat_ls <- raster::values(cat_ls)
+cat_ls <- terra::values(cat_ls)
 
 # calculate Shannon evenness
 d <- shei(cat_ls, lc_class = 1:4)
